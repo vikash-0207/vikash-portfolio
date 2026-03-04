@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A0A0F"/>
+      <stop offset="50%" style="stop-color:#12121A"/>
+      <stop offset="100%" style="stop-color:#0A0A1F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#C9A84C"/>
+      <stop offset="100%" style="stop-color:#E8C97A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7B6FE8"/>
+      <stop offset="100%" style="stop-color:#C9A84C"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="70%" cy="50%">
+      <stop offset="0%" style="stop-color:#7B6FE8;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#0A0A0F;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="15%" cy="50%">
+      <stop offset="0%" style="stop-color:#C9A84C;stop-opacity:0.1"/>
+      <stop offset="100%" style="stop-color:#0A0A0F;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1584" height="396" fill="url(#bg)"/>
+  <rect width="1584" height="396" fill="url(#glow1)"/>
+  <rect width="1584" height="396" fill="url(#glow2)"/>
+
+  <!-- Grid lines -->
+  <g opacity="0.04" stroke="#C9A84C" stroke-width="1">
+    <line x1="0" y1="66" x2="1584" y2="66"/>
+    <line x1="0" y1="132" x2="1584" y2="132"/>
+    <line x1="0" y1="198" x2="1584" y2="198"/>
+    <line x1="0" y1="264" x2="1584" y2="264"/>
+    <line x1="0" y1="330" x2="1584" y2="330"/>
+    <line x1="264" y1="0" x2="264" y2="396"/>
+    <line x1="528" y1="0" x2="528" y2="396"/>
+    <line x1="792" y1="0" x2="792" y2="396"/>
+    <line x1="1056" y1="0" x2="1056" y2="396"/>
+    <line x1="1320" y1="0" x2="1320" y2="396"/>
+  </g>
+
+  <!-- Decorative circles -->
+  <circle cx="1400" cy="200" r="250" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.08"/>
+  <circle cx="1400" cy="200" r="180" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.08"/>
+  <circle cx="1400" cy="200" r="110" fill="none" stroke="#C9A84C" stroke-width="0.5" opacity="0.1"/>
+  <circle cx="180" cy="200" r="160" fill="none" stroke="#7B6FE8" stroke-width="0.5" opacity="0.08"/>
+
+  <!-- Scale of justice icon (simplified) -->
+  <g transform="translate(1330, 130)" opacity="0.15">
+    <line x1="35" y1="10" x2="35" y2="140" stroke="#C9A84C" stroke-width="2"/>
+    <line x1="5" y1="10" x2="65" y2="10" stroke="#C9A84C" stroke-width="2"/>
+    <line x1="5" y1="10" x2="5" y2="50" stroke="#C9A84C" stroke-width="1.5"/>
+    <line x1="65" y1="10" x2="65" y2="50" stroke="#C9A84C" stroke-width="1.5"/>
+    <path d="M-5,50 Q5,60 15,50" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+    <path d="M55,50 Q65,60 75,50" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+    <line x1="20" y1="140" x2="50" y2="140" stroke="#C9A84C" stroke-width="2"/>
+  </g>
+
+  <!-- Left accent line -->
+  <rect x="80" y="80" width="3" height="236" fill="url(#gold)" rx="2"/>
+
+  <!-- Main name -->
+  <text x="120" y="170" font-family="Georgia, serif" font-size="68" font-weight="bold" fill="white" letter-spacing="-1">Vikash Kumar</text>
+  <text x="120" y="248" font-family="Georgia, serif" font-size="68" font-weight="bold" letter-spacing="-1">
+    <tspan fill="url(#gold)">Meena</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="122" y="288" font-family="Arial, sans-serif" font-size="18" fill="#8A8A9A" letter-spacing="2">BBA LLB  ·  BBAU LUCKNOW  ·  FUTURE CORPORATE LAWYER</text>
+
+  <!-- Divider line -->
+  <rect x="120" y="310" width="500" height="1" fill="url(#gold)" opacity="0.4"/>
+
+  <!-- Pills / Tags -->
+  <rect x="120" y="328" width="130" height="32" rx="16" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+  <text x="185" y="349" font-family="Arial, sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="1">⚖️ LAW</text>
+
+  <rect x="264" y="328" width="160" height="32" rx="16" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+  <text x="344" y="349" font-family="Arial, sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="1">📊 BUSINESS</text>
+
+  <rect x="438" y="328" width="170" height="32" rx="16" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+  <text x="523" y="349" font-family="Arial, sans-serif" font-size="13" fill="#C9A84C" text-anchor="middle" letter-spacing="1">🔍 RESEARCH</text>
+
+  <!-- Right side - decorative legal scales -->
+  <g transform="translate(1100, 80)" opacity="0.6">
+    <!-- Balance beam -->
+    <line x1="120" y1="60" x2="120" y2="200" stroke="#C9A84C" stroke-width="2.5" opacity="0.6"/>
+    <line x1="60" y1="60" x2="180" y2="60" stroke="#C9A84C" stroke-width="2.5"/>
+    <!-- Left pan -->
+    <line x1="60" y1="60" x2="40" y2="130" stroke="#C9A84C" stroke-width="1.5"/>
+    <line x1="60" y1="60" x2="80" y2="130" stroke="#C9A84C" stroke-width="1.5"/>
+    <path d="M30,130 Q60,148 90,130" fill="none" stroke="#C9A84C" stroke-width="2"/>
+    <!-- Right pan (slightly higher) -->
+    <line x1="180" y1="60" x2="160" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+    <line x1="180" y1="60" x2="200" y2="120" stroke="#C9A84C" stroke-width="1.5"/>
+    <path d="M150,120 Q180,138 210,120" fill="none" stroke="#C9A84C" stroke-width="2"/>
+    <!-- Base -->
+    <line x1="90" y1="200" x2="150" y2="200" stroke="#C9A84C" stroke-width="2"/>
+  </g>
+
+  <!-- Bottom right - university -->
+  <text x="1504" y="370" font-family="Arial, sans-serif" font-size="13" fill="#555570" text-anchor="end" letter-spacing="1">BABASAHEB BHIMRAO AMBEDKAR UNIVERSITY</text>
+</svg>

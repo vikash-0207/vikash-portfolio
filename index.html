@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikash Kumar Meena | BBA LLB | BBAU Lucknow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0A0A0F;
+    --dark2: #12121A;
+    --dark3: #1C1C28;
+    --cream: #F5F0E8;
+    --text-muted: #8A8A9A;
+    --accent: #7B6FE8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(123,111,232,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+    z-index: 2;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+
+  .name-gold { color: var(--gold); }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .hero-subtitle strong { color: var(--cream); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-visual {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    height: 480px;
+    z-index: 2;
+    animation: fadeLeft 1s ease 0.3s both;
+  }
+
+  .avatar-card {
+    width: 100%;
+    height: 100%;
+    background: var(--dark3);
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(201,168,76,0.05), transparent 30%);
+    animation: rotate 8s linear infinite;
+  }
+
+  .avatar-initials {
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: white;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-role {
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    color: var(--gold-light);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  /* ABOUT */
+  .about { background: var(--dark2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+
+  .about-text p strong { color: var(--cream); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .stat-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* EDUCATION */
+  .education { background: var(--dark); }
+  .edu-container { max-width: 1200px; margin: 0 auto; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 2rem 2rem 2.5rem;
+    background: var(--dark3);
+    border-radius: 12px;
+    border: 1px solid rgba(201,168,76,0.08);
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .timeline-item:hover { border-color: rgba(201,168,76,0.3); }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 2.2rem;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(201,168,76,0.5);
+  }
+
+  .timeline-year {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-org { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .timeline-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* SKILLS */
+  .skills { background: var(--dark2); }
+  .skills-container { max-width: 1200px; margin: 0 auto; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .skill-category:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--gold-light);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .skill-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* PROJECTS / INTERESTS */
+  .interests { background: var(--dark); }
+  .interests-container { max-width: 1200px; margin: 0 auto; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .interest-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 14px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .interest-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-5px); }
+
+  .interest-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .card-emoji { font-size: 2rem; margin-bottom: 1rem; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.7rem;
+    color: var(--cream);
+  }
+
+  .card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact {
+    background: var(--dark2);
+    text-align: center;
+  }
+
+  .contact-container { max-width: 700px; margin: 0 auto; }
+
+  .contact-text {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px;
+    padding: 0.9rem 1.6rem;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201,168,76,0.15);
+  }
+
+  .contact-link svg { width: 18px; height: 18px; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .footer-text { color: var(--text-muted); font-size: 0.82rem; }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 2rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translate(30px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { padding: 7rem 2rem 4rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid, .cards-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-grid, .cards-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VKM</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Open to Internships & Opportunities</div>
+    <h1>
+      Vikash Kumar<br>
+      <span class="name-gold">Meena</span>
+    </h1>
+    <p class="hero-subtitle">
+      Future <strong>Corporate & Constitutional Lawyer</strong> · Pursuing BBA LLB at 
+      <strong>BBAU Lucknow</strong> · Bridging the gap between <strong>Business & Law</strong>
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch →</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="avatar-card">
+      <div class="avatar-initials">VKM</div>
+      <div class="avatar-name">Vikash Kumar Meena</div>
+      <div class="avatar-role">BBA LLB · BBAU Lucknow</div>
+      <div class="avatar-badges">
+        <span class="badge">Law</span>
+        <span class="badge">Business</span>
+        <span class="badge">Research</span>
+        <span class="badge">Moot Court</span>
+        <span class="badge">Corporate Law</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Law Meets<br>Business Acumen</h2>
+      <div class="divider"></div>
+      <p>Hello! I'm <strong>Vikash Kumar Meena</strong>, a passionate student pursuing the integrated <strong>BBA LLB program at Babasaheb Bhimrao Ambedkar University (BBAU), Lucknow</strong> — one of India's premier central universities.</p>
+      <p>My dual degree equips me with a <strong>unique intersection of business management and legal expertise</strong>, preparing me to tackle complex corporate challenges with both strategic and legal precision.</p>
+      <p>I am deeply passionate about <strong>Constitutional Law, Corporate Law, and Legal Research</strong>. I believe that law is not just about rules — it's about <strong>justice, ethics, and shaping a better society</strong>.</p>
+    </div>
+    <div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Year Integrated<br>BBA LLB Program</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">BBAU</div>
+          <div class="stat-label">Central University<br>Lucknow, U.P.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Specializations:<br>Business & Law</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Passion for<br>Justice & Ethics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="edu-container">
+    <div class="section-label">My Journey</div>
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2022 – Present</div>
+        <div class="timeline-title">BBA LLB (Hons.) — Integrated Law Program</div>
+        <div class="timeline-org">🏛️ Babasaheb Bhimrao Ambedkar University (BBAU), Lucknow, Uttar Pradesh</div>
+        <div class="timeline-desc">Pursuing a 5-year integrated program that combines Bachelor of Business Administration and Bachelor of Legislative Law. Studying Corporate Law, Constitutional Law, Business Management, Contract Law, Criminal Law, and more. Actively participating in Moot Courts and Legal Aid activities.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021-2022</div>
+        <div class="timeline-title">Higher Secondary Education (12th Grade)</div>
+        <div class="timeline-org">📚 Kendriya Vidyalaya, Sawai Madhopur, Rajasthan</div>
+        <div class="timeline-desc">Completed Higher Secondary with focus on core subjects, laying a strong academic foundation for legal and business studies.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="skills-container">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills & Competencies</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-icon">⚖️</div>
+        <div class="skill-cat-title">Legal Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Constitutional Law</span>
+          <span class="skill-tag">Corporate Law</span>
+          <span class="skill-tag">Contract Drafting</span>
+          <span class="skill-tag">Legal Research</span>
+          <span class="skill-tag">Moot Court</span>
+          <span class="skill-tag">Case Analysis</span>
+          <span class="skill-tag">Criminal Law</span>
+          <span class="skill-tag">IPR Basics</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-icon">📊</div>
+        <div class="skill-cat-title">Business Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Business Management</span>
+          <span class="skill-tag">Strategic Thinking</span>
+          <span class="skill-tag">Financial Basics</span>
+          <span class="skill-tag">Corporate Governance</span>
+          <span class="skill-tag">Organizational Behavior</span>
+          <span class="skill-tag">Marketing Law</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-icon">🗣️</div>
+        <div class="skill-cat-title">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Public Speaking</span>
+          <span class="skill-tag">Argumentation</span>
+          <span class="skill-tag">Critical Thinking</span>
+          <span class="skill-tag">Research & Writing</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Hindi & English</span>
+          <span class="skill-tag">Negotiation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section class="interests" id="interests">
+  <div class="interests-container">
+    <div class="section-label">What Drives Me</div>
+    <h2 class="section-title">Areas of Interest</h2>
+    <div class="cards-grid">
+      <div class="interest-card">
+        <div class="card-emoji">🏛️</div>
+        <div class="card-title">Constitutional Law</div>
+        <div class="card-desc">Fascinated by the foundational principles that govern our nation. Passionate about fundamental rights, directive principles, and constitutional remedies.</div>
+      </div>
+      <div class="interest-card">
+        <div class="card-emoji">🏢</div>
+        <div class="card-title">Corporate Law</div>
+        <div class="card-desc">Interested in how law intersects with business — M&A regulations, company law, SEBI regulations, and corporate governance frameworks.</div>
+      </div>
+      <div class="interest-card">
+        <div class="card-emoji">🔍</div>
+        <div class="card-title">Legal Research</div>
+        <div class="card-desc">Enjoy deep-diving into legal databases, case laws, and journals to understand how judicial precedents shape modern law and policy.</div>
+      </div>
+      <div class="interest-card">
+        <div class="card-emoji">⚔️</div>
+        <div class="card-title">Moot Court</div>
+        <div class="card-desc">Passionate about simulated court proceedings, advocacy, and honing the art of legal argumentation and oral presentation.</div>
+      </div>
+      <div class="interest-card">
+        <div class="card-emoji">🤝</div>
+        <div class="card-title">Legal Aid & Access</div>
+        <div class="card-desc">Believe in equal access to justice. Interested in legal aid work and making legal services accessible to those who need them most.</div>
+      </div>
+      <div class="interest-card">
+        <div class="card-emoji">📝</div>
+        <div class="card-title">Legal Writing</div>
+        <div class="card-desc">Keen interest in writing legal articles, case commentaries, and research papers that contribute to legal discourse in India.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-container">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="contact-text">
+      I'm always open to connect with fellow law students, legal professionals, internship opportunities, and anyone passionate about law and justice. Let's build something great together!
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/vikash-kumar-meena-52b1183b5/" class="contact-link" target="_blank">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:vikash.1407@gmail.com" class="contact-link">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+        Email Me
+      </a>
+      <a href="tel:+916375657209" class="contact-link">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+        Call Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Vikash Kumar Meena</div>
+  <div class="footer-text">BBA LLB | BBAU Lucknow | Future Corporate Lawyer © 2025</div>
+</footer>
+
+<script>
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = 'fadeUp 0.7s ease forwards';
+        e.target.style.opacity = '1';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .skill-category, .interest-card, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
